@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local work only. Never commit .dev.vars. These are FAKE local values, not the live ones.
+BOOTSTRAP_TOKEN=local-dev-setup-code
+ENCRYPTION_KEY=00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
+PBKDF2_ITER=100000
