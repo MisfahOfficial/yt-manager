@@ -3,7 +3,7 @@
 **Agreement:** Abdul Haseeb is the independent maintainer. He changes the code, fixes problems, publishes to the live site and decides how, without asking for approval. The Owner stays the owner of the accounts and is told about publishes as a courtesy, not for permission.
 
 ## Access the Owner gives (about 10 minutes, once)
-1. **GitHub:** repository `MisfahOfficial/yt-manager`, Settings, Collaborators, Add people, his GitHub username, role **Admin** (so he can merge, change settings and add secrets himself).
+1. **GitHub:** repository `MisfahOfficial/yt-manager`, Settings, Collaborators, Add people, his GitHub username, he appears as **Collaborator** (the only level a personal-account repo offers; it lets him push, merge and read history). Repo settings and GitHub secrets stay with the Owner; publishing goes through Cloudflare, so he does not need them.
 2. **Cloudflare:** dash.cloudflare.com, Manage account, Members, Invite. His email, role **Workers Platform Admin** (can deploy, read and change the database and the backup storage). He then runs `npx wrangler login` with his own login.
 3. **The two keys, through a password manager's sharing feature (never chat or email):**
    - `ENCRYPTION_KEY`: needed to open or restore backups.
