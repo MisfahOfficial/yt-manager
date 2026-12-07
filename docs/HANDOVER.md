@@ -33,6 +33,21 @@ What this means in plain words: he can read all employee data, change the live d
    Then open the live site once and check Today, Team and Reports. Roll back with `npx wrangler rollback` if anything is wrong (data is untouched by a rollback).
 5. Tell the Owner in one line what changed (a message is enough).
 
+## Everything is tracked: how the Owner can check anytime
+Abdul does not need permission, but every change leaves a trace he cannot hide without it showing:
+| What | Where the Owner looks | Records |
+|---|---|---|
+| Every code change | GitHub, `MisfahOfficial/yt-manager`, Commits (and `docs/CHANGELOG.md`) | who, when, exact lines changed |
+| Every publish | Cloudflare, Workers, yt-manager, Deployments | who, when, which version; one-click rollback |
+| Every login and setting change in Cloudflare (database, secrets, deploys) | Cloudflare, Manage account, Audit logs | who, when, what |
+| Every change inside the app (people, devices, networks, corrections, settings) | App, Settings, Audit history | who, when, before/after |
+| Database state before each publish | `backups/ytm-before-<what>.sql` and the weekly Drive backup | full copy to compare or restore |
+
+Rules that keep this complete:
+- Every publish is made from a commit that is **pushed to GitHub first**, and gets one line in `docs/CHANGELOG.md` (date, what, why). No publishing code that is not in GitHub.
+- Any manual database fix (`wrangler d1 execute`) is written in `docs/CHANGELOG.md` with the exact command and the reason. Prefer fixing through the app so it lands in the audit history.
+- The Owner keeps his Cloudflare and GitHub ownership and email notifications on, so changes are visible even without looking.
+
 ## Rules that protect the team's records
 - Database changes are new numbered files in `worker/migrations/`, additive, never deleting columns or data. Always take the backup first.
 - Permissions are enforced on the server (route table in `worker/src/index.js` and each handler). Hiding a button is not a permission.
